@@ -19,6 +19,51 @@
       .replace(/'/g, "&#39;");
   }
 
+  /* ---------- 경력 기간 자동 계산 (KST 기준, 월 포함) ---------- */
+
+  function monthsInclusive(startYear, startMonth, endYear, endMonth) {
+    return Math.max(1, (endYear - startYear) * 12 + (endMonth - startMonth) + 1);
+  }
+
+  function formatDuration(totalMonths) {
+    var years = Math.floor(totalMonths / 12);
+    var months = totalMonths % 12;
+    if (years === 0) return months + "개월";
+    if (months === 0) return years + "년";
+    return years + "년 " + months + "개월";
+  }
+
+  function updateCareerDurations() {
+    var now = new Date();
+    var kst = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Seoul",
+      year: "numeric",
+      month: "numeric"
+    }).formatToParts(now);
+
+    var nowYear = Number(kst.find(function (p) { return p.type === "year"; }).value);
+    var nowMonth = Number(kst.find(function (p) { return p.type === "month"; }).value);
+
+    // 라바웨이브: 2022.08 – 2025.05 (고정, 34개월)
+    var lavarwaveMonths = monthsInclusive(2022, 8, 2025, 5);
+    // 티처케이: 2025.10 – 재직 중
+    var teacherkayMonths = monthsInclusive(2025, 10, nowYear, nowMonth);
+    var totalMonths = lavarwaveMonths + teacherkayMonths;
+
+    var totalEl = document.getElementById("total-career");
+    if (totalEl) {
+      totalEl.textContent = formatDuration(totalMonths);
+    }
+
+    var teacherkayEl = document.getElementById("teacherkay-period");
+    if (teacherkayEl) {
+      teacherkayEl.textContent =
+        "2025.10 – 재직 중 (" + formatDuration(teacherkayMonths) + ")";
+    }
+  }
+
+  updateCareerDurations();
+
   /* ---------- 프로젝트 카드 렌더링 ---------- */
 
   function cardTemplate(p) {

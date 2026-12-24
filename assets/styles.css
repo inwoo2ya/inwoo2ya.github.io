@@ -1565,12 +1565,13 @@ img {
   }
 
   .hero-stats {
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 28px;
   }
 
   .hero-stat + .hero-stat {
     margin-left: 0;
-    padding-left: 16px;
+    padding-left: 28px;
   }
 
   .hero-stat dd {
