@@ -361,29 +361,29 @@
                   <td data-label="기존 문제">타임딜 상품과 시간대가 웹 상수 파일에 있음</td>
                   <td data-label="해결 방법"><strong>어드민 편성으로 전환, 가격 계산을 서버 함수 하나로 통합</strong></td>
                   <td data-label="사용 기술">NestJS · Prisma · Next.js</td>
-                  <td data-label="결과"><strong class="legacy-result">편성 배포 0회</strong></td>
+                  <td data-label="결과"><strong class="legacy-result">배포 없이 운영</strong></td>
                 </tr>
                 <tr>
                   <td data-label="기존 문제">프로모션, 알림톡 문구가 코드에 하드코딩</td>
-                  <td data-label="해결 방법"><strong>DB 템플릿과 3단계 데이터 구조로 이전</strong></td>
+                  <td data-label="해결 방법"><strong>DB 템플릿 구조로 이전해 어드민에서 관리</strong></td>
                   <td data-label="사용 기술">NestJS · Express · MySQL</td>
-                  <td data-label="결과"><strong class="legacy-result">300줄 삭제</strong></td>
+                  <td data-label="결과"><strong class="legacy-result">하드코딩 제거</strong></td>
                 </tr>
                 <tr>
                   <td data-label="기존 문제">제품마다 다르게 동작하는 어드민 목록</td>
-                  <td data-label="해결 방법"><strong>URL 기준 공통 코드와 팀 규칙으로 60여 개 화면 표준화</strong></td>
+                  <td data-label="해결 방법"><strong>URL 기준 공통 코드와 팀 규칙으로 화면 표준화</strong></td>
                   <td data-label="사용 기술">React 19 · TanStack Query · Claude Code</td>
-                  <td data-label="결과"><strong class="legacy-result">1,401줄 감소</strong></td>
+                  <td data-label="결과"><strong class="legacy-result">운영 UX 통일</strong></td>
                 </tr>
                 <tr>
                   <td data-label="기존 문제">레포마다 흩어진 Prisma 스키마</td>
                   <td data-label="해결 방법"><strong>공용 패키지로 통합하고 라벨 기반 릴리스 자동화</strong></td>
                   <td data-label="사용 기술">Prisma · Docker · GitHub Actions</td>
-                  <td data-label="결과"><strong class="legacy-result">5개 DB 통합</strong></td>
+                  <td data-label="결과"><strong class="legacy-result">단일 패키지 통합</strong></td>
                 </tr>
                 <tr>
-                  <td data-label="기존 문제">템플릿 목록 API에서 DB 조회 121번 발생</td>
-                  <td data-label="해결 방법"><strong>조회를 3번으로 축소</strong></td>
+                  <td data-label="기존 문제">템플릿 목록 API에서 반복되는 DB 조회 발생</td>
+                  <td data-label="해결 방법"><strong>반복 DB 조회를 통합·최적화</strong></td>
                   <td data-label="사용 기술">Express.js · MySQL</td>
                   <td data-label="결과"><strong class="legacy-result">5.6 → 0.32초</strong></td>
                 </tr>
